@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcresult/
+*.xcarchive/
+*.xcuserstate
+*.xcscmblueprint
+xcuserdata/
+*.xcuserdatad/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# XcodeGen generates the project from project.yml — regenerate with `xcodegen generate`
+SalahTracker.xcodeproj/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Packages/
+Package.resolved
+
+# Sensitive local files / signing material / developer-specific overrides
+.env
+.env.*
+!.env.example
+.netrc
+*.p8
+*.p12
+*.cer
+*.key
+*.pem
+*.mobileprovision
+*.provisionprofile
+*.developerprofile
+*.certSigningRequest
+Local.xcconfig
+*.local.xcconfig
+*.local.yml
+*.local.yaml
+*.local.json

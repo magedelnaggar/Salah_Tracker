@@ -1,0 +1,112 @@
+name: SalahTracker
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+packages:
+  Adhan:
+    url: https://github.com/batoulapps/adhan-swift
+    from: "1.4.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_LANGUAGE: en
+
+targets:
+  SalahTracker:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SalahTracker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.SalahTracker
+        PRODUCT_NAME: SalahTracker
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_PREVIEWS: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_CFBundleDisplayName: "Salah Tracker"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Your location is used only on your device to calculate accurate prayer times for where you are."
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+    dependencies:
+      - package: Adhan
+        product: Adhan
+      - target: SalahTrackerWidget
+        embed: true
+
+  SalahTrackerWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SalahTrackerWidget
+      - path: SalahTracker/Models/Salah.swift
+      - path: SalahTracker/Theme/Theme.swift
+      - path: SalahTracker/Shared/SalahSnapshot.swift
+      - path: SalahTracker/Shared/SalahActivityAttributes.swift
+    info:
+      path: SalahTrackerWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Salah Tracker
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.SalahTracker.widget
+        GENERATE_INFOPLIST_FILE: NO
+
+  SalahTrackerTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/Unit
+    dependencies:
+      - target: SalahTracker
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.SalahTrackerTests
+
+  SalahTrackerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/UI
+    dependencies:
+      - target: SalahTracker
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.SalahTrackerUITests
+
+schemes:
+  SalahTracker:
+    build:
+      targets:
+        SalahTracker: all
+        SalahTrackerTests: [test]
+        SalahTrackerUITests: [test]
+    test:
+      targets:
+        - SalahTrackerTests
+        - SalahTrackerUITests
+    run:
+      config: Debug
